@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAMELLE - Study House | تجربة 3D</title>
+
+<!-- استدعاء خطوط Google -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --primary: #7b5e57;
+  --gold: #c5a059;
+  --bg-light: #f4f1ee;
+  --bg-dark: #1a1a1a;
+  --glass: rgba(255, 255, 255, 0.1);
+}
+
+body {
+  margin: 0;
+  font-family: 'Cairo', sans-serif;
+  background-color: var(--bg-light);
+  color: #333;
+  overflow-x: hidden;
+  transition: 0.5s ease;
+}
+
+.dark-mode {
+  background-color: var(--bg-dark);
+  color: #eee;
+}
+
+/* خلفية متحركة 3D */
+.bg-circles {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: -1;
+  overflow: hidden;
+}
+.circle {
+  position: absolute;
+  background: var(--primary);
+  filter: blur(80px);
+  border-radius: 50%;
+  opacity: 0.2;
+  animation: move 20s infinite alternate;
+}
+
+@keyframes move {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(100px, 100px) scale(1.5); }
+}
+
+/* Header 3D Effect */
+header {
+  height: 60vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #7b5e57 0%, #4e362f 100%);
+  color: white;
+  clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  perspective: 1000px;
+}
+
+header h1 {
+  font-size: 5rem;
+  margin: 0;
+  text-shadow: 5px 5px 15px rgba(0,0,0,0.4);
+  transform: translateZ(50px);
+}
+
+/* Navigation - Glassmorphism */
+nav {
+  position: sticky;
+  top: 10px;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  margin: -30px 20px 0;
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 15px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--primary);
+  font-weight: bold;
+  padding: 8px 15px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  transform: translateY(-3px);
+  color: var(--gold);
+}
+
+/* 3D Cards */
+.container {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 20px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  perspective: 1000px;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  transform-style: preserve-3d;
+  transition: transform 0.1s;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.dark-mode .card {
+  background: #2a2a2a;
+  color: white;
+}
+
+.card:hover {
+  box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+}
+
+.card h3 {
+  transform: translateZ(40px);
+  color: var(--primary);
+}
+
+.card p {
+  transform: translateZ(20px);
+}
+
+/* Booking Section 3D */
+#booking {
+  background: white;
+  padding: 40px;
+  border-radius: 30px;
+  margin-top: 50px;
+  box-shadow: inset 0 0 50px rgba(0,0,0,0.05);
+}
+.dark-mode #booking { background: #222; }
+
+input {
+  padding: 15px;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  margin: 10px;
+  width: 250px;
+  transition: 0.3s;
+}
+
+input:focus {
+  border-color: var(--gold);
+  outline: none;
+  transform: scale(1.05);
+}
+
+button {
+  background: linear-gradient(45deg, var(--primary), #a78a7f);
+  color: white;
+  padding: 15px 40px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.1rem;
+  transition: 0.4s;
+  box-shadow: 0 5px 15px rgba(123, 94, 87, 0.4);
+}
+
+button:hover {
+  transform: translateY(-5px) rotateX(10deg);
+  box-shadow: 0 15px 30px rgba(123, 94, 87, 0.5);
+}
+
+/* Timer 3D Neon */
+#timer-display {
+  font-size: 5rem;
+  font-weight: 900;
+  color: var(--primary);
+  text-shadow: 0 0 20px rgba(123, 94, 87, 0.2);
+  font-family: monospace;
+}
+
+footer {
+  margin-top: 100px;
+  padding: 50px;
+  background: #2a2a2a;
+  color: white;
+  border-radius: 50% 50% 0 0 / 10% 10% 0 0;
+}
+
+/* Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: 1s all ease;
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-circles">
+  <div class="circle" style="width: 400px; height: 400px; top: -100px; right: -100px;"></div>
+  <div class="circle" style="width: 300px; height: 300px; bottom: 50px; left: -50px; background: var(--gold);"></div>
+</div>
+
+<header>
+  <h1 data-tilt>RAMELLE</h1>
+  <p style="font-size: 1.5rem;">The Premium Study House in Salt</p>
+  <button onclick="toggleMode()" style="margin-top: 20px; background: white; color: var(--primary);">🌗 وضع القهوة المسائي</button>
+</header>
+
+<nav>
+  <a href="#menu">الخدمات</a>
+  <a href="#booking">احجز مكانك</a>
+  <a href="#timer">نظام Pomodoro</a>
+  <a href="#location">موقعنا</a>
+</nav>
+
+<div class="container">
+  
+  <section id="menu" class="reveal">
+    <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 40px;">أسعار تليق بتركيزك</h2>
+    <div class="cards">
+      <div class="card" data-tilt data-tilt-glare data-tilt-max-glare="0.5">
+        <h3>☕ قهوة مختصة</h3>
+        <p>بدءاً من 2.00 JOD</p>
+      </div>
+      <div class="card" data-tilt data-tilt-glare data-tilt-max-glare="0.5">
+        <h3>📖 يوم دراسي</h3>
+        <p>5.00 JOD (شامل مشروب)</p>
+      </div>
+      <div class="card" data-tilt data-tilt-glare data-tilt-max-glare="0.5">
+        <h3>🎓 اشتراك طلاب</h3>
+        <p>خصم 20% على الاشتراكات الشهرية</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="booking" class="reveal" style="text-align: center;">
+    <h2>حجز مقعد VIP 💺</h2>
+    <div style="transform-style: preserve-3d; transition: 0.5s;">
+      <input type="text" id="name" placeholder="اسمك الكريم">
+      <input type="number" id="hours" placeholder="كم ساعة تنوي المذاكرة؟">
+      <br><br>
+      <button onclick="book()">تأكيد الحجز الآن</button>
+      <p id="bookMsg" style="margin-top: 20px; font-weight: bold;"></p>
+    </div>
+  </section>
+
+  <section id="timer" class="reveal" style="text-align: center; padding: 100px 0;">
+    <h2>ركز مع تقنية Pomodoro ⏳</h2>
+    <div id="timer-display">25:00</div>
+    <button onclick="startTimer()" id="startBtn">ابدأ التركيز</button>
+  </section>
+
+  <section id="location" class="reveal">
+    <h2 style="text-align: center;">زرنا في السلط – شارع الستين</h2>
+    <div style="position: relative; border-radius: 30px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.2); transform: rotateX(5deg);">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13531.42345844445!2d35.7196!3d32.0396!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x151cb19808a3d1d1%3A0xc3f8379430349635!2z2LTYp9ix2Lkg2KfZhNiz2KrZitmGINin2YTYs9mE2Lc!5e0!3m2!1sar!2sjo!4v1620000000000!5m2!1sar!2sjo"
+        width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <h3>RAMELLE STUDY HOUSE</h3>
+  <p>حيث يبدأ الإبداع وينتهي الإنجاز</p>
+  <p>© 2026 جميع الحقوق محفوظة</p>
+</footer>
+
+<!-- مكتبة الـ 3D Tilt -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+
+<script>
+// تفعيل تأثير الـ Tilt على الكروت
+VanillaTilt.init(document.querySelectorAll(".card"), {
+  max: 25,
+  speed: 400,
+  glare: true,
+  "max-glare": 0.5,
+});
+
+// تبديل الوضع الليلي
+function toggleMode() {
+  document.body.classList.toggle("dark-mode");
+}
+
+// وظيفة الحجز
+function book() {
+  let name = document.getElementById("name").value;
+  let hours = document.getElementById("hours").value;
+  if(name && hours) {
+    let msg = document.getElementById("bookMsg");
+    msg.innerHTML = "✨ أهلاً " + name + "، تم تجهيز مقعدك لـ " + hours + " ساعات. ننتظرك!";
+    msg.style.color = "#c5a059";
+    confetti();
+  } else {
+    alert("يرجى تعبئة البيانات");
+  }
+}
+
+// مؤقت الدراسة
+let time = 1500;
+let interval;
+function startTimer() {
+  clearInterval(interval);
+  document.getElementById("startBtn").innerText = "إعادة التعيين";
+  time = 1500;
+  interval = setInterval(() => {
+    let minutes = Math.floor(time / 60);
+    let seconds = time % 60;
+    document.getElementById("timer-display").innerHTML =
+      (minutes < 10 ? "0" + minutes : minutes) + ":" + (seconds < 10 ? "0" + seconds : seconds);
+    if(time <= 0) {
+      clearInterval(interval);
+      alert("انتهى الوقت! خذ قسطاً من الراحة ☕");
+    }
+    time--;
+  }, 1000);
+}
+
+// تأثير الظهور عند التمرير
+window.addEventListener('scroll', () => {
+  let reveals = document.querySelectorAll('.reveal');
+  for(let i = 0; i < reveals.length; i++) {
+    let windowHeight = window.innerHeight;
+    let revealTop = reveals[i].getBoundingClientRect().top;
+    if(revealTop < windowHeight - 150) {
+      reveals[i].classList.add('active');
+    }
+  }
+});
+</script>
+
+</body>
+</html>
